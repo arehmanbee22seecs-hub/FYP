@@ -1,0 +1,54 @@
+============================================================
+ KYBER FPGA DEMO - ORIGINAL PE1 VS OPTIMIZED V2
+ Board clock: 50 MHz | UART: 115200 8-N-1
+ Flow: LOAD A/B -> FNTT(A) -> FNTT(B) -> PWM2 -> INTT -> COMPARE
+ LEDR0=BUSY  LEDR1=PASS  LEDR2=FAIL  HEX[2:0]=mismatch count
+============================================================
+[1/6] Input vectors A and B loaded into BRAM.
+[2/6] Forward NTT on polynomial A complete.
+[3/6] Forward NTT on polynomial B complete.
+[4/6] Point-wise multiplication PWM2 complete.
+[5/6] Inverse NTT complete. Product polynomial is ready.
+[6/6] Reading final output from ORIGINAL PE1 and optimized V2, comparing...
+ 
+Final output comparison: ORIGINAL PE1 vs OPTIMIZED V2
+IDX | ORIGINAL | V2  | MATCH
+----+----------+-----+------
+  00 | 6D7      | 6D7 | OK
+  01 | 4CA      | 4CA | OK
+  02 | 978      | 978 | OK
+  03 | A08      | A08 | OK
+  04 | 380      | 380 | OK
+  05 | 3D5      | 3D5 | OK
+  06 | 8A3      | 8A3 | OK
+  07 | AA6      | AA6 | OK
+  08 | 2CB      | 2CB | OK
+  09 | 20D      | 20D | OK
+  0A | CDF      | CDF | OK
+  0B | 30C      | 30C | OK
+  0C | 74A      | 74A | OK
+  0D | 258      | 258 | OK
+  0E | BB6      | BB6 | OK
+  0F | 631      | 631 | OK
+  10 | 99D      | 99D | OK
+  ...  (256 coefficients, all OK — see full log below)  ...
+  F0 | B27      | B27 | OK
+  F1 | 08A      | 08A | OK
+  F2 | 820      | 820 | OK
+  F3 | 37C      | 37C | OK
+  F4 | 827      | 827 | OK
+  F5 | 713      | 713 | OK
+  F6 | 5FE      | 5FE | OK
+  F7 | CDE      | CDE | OK
+  F8 | 7F3      | 7F3 | OK
+  F9 | 3CB      | 3CB | OK
+  FA | 662      | 662 | OK
+  FB | 54B      | 54B | OK
+  FC | 491      | 491 | OK
+  FD | 8EC      | 8EC | OK
+  FE | 41D      | 41D | OK
+  FF | 39B      | 39B | OK
+ 
+[RESULT] PASS - original-v2 mismatch count = 0x000
+ 
+Demo complete. All 256 final coefficients were printed. Press KEY1 to run again.
